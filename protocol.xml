@@ -1,0 +1,996 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+
+****************************************************************************
+*  Copyright (c) 2024,  Skyline Communications NV  All Rights Reserved.    *
+****************************************************************************
+
+By using this driver, you expressly agree with the usage terms and
+conditions set out below.
+This driver and all related materials are protected by copyrights and
+other intellectual property rights that exclusively belong
+to Skyline Communications.
+
+A user license granted for this driver is strictly for personal use only.
+This driver may not be used in any way by anyone without the prior
+written consent of Skyline Communications. Any sublicensing of this
+driver is forbidden.
+
+Any modifications to this driver by the user are only allowed for
+personal use and within the intended purpose of the driver,
+and will remain the sole responsibility of the user.
+Skyline Communications will not be responsible for any damages or
+malfunctions whatsoever of the driver resulting from a modification
+or adaptation by the user.
+
+The content of this driver is confidential information.
+The user hereby agrees to keep this confidential information strictly
+secret and confidential and not to disclose or reveal it, in whole
+or in part, directly or indirectly to any person, entity, organization
+or administration without the prior written consent of
+Skyline Communications.
+
+Any inquiries can be addressed to:
+
+	Skyline Communications NV
+	Ambachtenstraat 33
+	B-8870 Izegem
+	Belgium
+	Tel.	: +32 51 31 35 69
+	Fax.	: +32 51 31 01 29
+	E-mail	: info@skyline.be
+	Web		: www.skyline.be
+	Contact	: Ben Vandenberghe
+
+-->
+
+<Protocol xmlns="http://www.skyline.be/protocol">
+	<Name>Exercise HTTP CoinMarketCap</Name>
+	<Description>Exercise HTTP CoinMarketCap DataMiner connector</Description>
+	<Version>1.0.0.1</Version>
+	<IntegrationID>DMS-DRV-</IntegrationID>
+	<Provider>Skyline Communications</Provider>
+	<Vendor></Vendor>
+	<VendorOID>1.3.6.1.4.1.8813.2.</VendorOID>
+	<DeviceOID></DeviceOID>
+	<ElementType>Application Server</ElementType>
+	<Type relativeTimers="true">http</Type>
+	<Display defaultPage="General" pageOrder="General;Categories;Configuration" wideColumnPages="General;Categories;Configuration"/>
+	<SNMP includepages="true">auto</SNMP>
+
+	<Compliancies>
+		<CassandraReady>true</CassandraReady>
+		<!-- SuppressValidator 1.25.9 This connector intentionally retains the scaffold's 10.1 minimum. -->
+		<MinimumRequiredVersion>10.6.1.0 - 16647</MinimumRequiredVersion>
+		<!-- /SuppressValidator 1.25.9 -->
+	</Compliancies>
+
+	<Params>
+		<Param id="2">
+			<Name>GetLatestListings</Name>
+			<Type>write</Type>
+			<Information>
+				<Subtext>Trigger Fetch of Latest Listings</Subtext>
+			</Information>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type width="110">button</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Fetch</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="3">
+			<Name>GetCategories</Name>
+			<Type>write</Type>
+			<Information>
+				<Subtext>Trigger Fetch of Categories</Subtext>
+			</Information>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Categories</Page>
+						<Column>0</Column>
+						<Row>0</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Measurement>
+				<Type width="110">button</Type>
+				<Discreets>
+					<Discreet>
+						<Display>Fetch</Display>
+						<Value>1</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+		<Param id="20" trending="false" save="true">
+			<Name>apiKey</Name>
+			<Description>API Key</Description>
+			<Information>
+				<Subtext>Enter the API key used in the X-CMC_PRO_API_KEY request header.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="70" trending="false" setter="true">
+			<Name>apiKey</Name>
+			<Description>API Key</Description>
+			<Information>
+				<Subtext>Enter the API key used in the X-CMC_PRO_API_KEY request header.</Subtext>
+			</Information>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Configuration</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type options="password">string</Type>
+			</Measurement>
+		</Param>
+		<Param id="100" trending="false">
+			<Name>LatestListingsStatus</Name>
+			<Description>Latest Listings HTTP Status</Description>
+			<Information>
+				<Subtext>HTTP response status for the latest listings request.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Row>0</Row>
+						<Column>0</Column>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="101" trending="false">
+			<Name>LatestListingsResponse</Name>
+			<Description>Latest Listings Response</Description>
+			<Information>
+				<Subtext>Raw JSON response from the latest cryptocurrency listings endpoint.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="110" trending="false">
+			<Name>CategoriesStatus</Name>
+			<Description>Categories HTTP Status</Description>
+			<Information>
+				<Subtext>HTTP response status for the categories request.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="111" trending="false">
+			<Name>CategoriesResponse</Name>
+			<Description>Categories Response</Description>
+			<Information>
+				<Subtext>Raw JSON response from the cryptocurrency categories endpoint.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="120" trending="false">
+			<Name>categoryStatus</Name>
+			<Description>Category HTTP Status</Description>
+			<Information>
+				<Subtext>HTTP response status for the selected category request.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="121" trending="false">
+			<Name>categoryResponse</Name>
+			<Description>Category Response</Description>
+			<Information>
+				<Subtext>Raw JSON response from the selected cryptocurrency category endpoint.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="130" trending="false">
+			<Name>categoryRequestUrl</Name>
+			<Description>Category Request URL</Description>
+			<Information>
+				<Subtext>Internal relative URL set when a category row is refreshed.</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>false</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1000" trending="false">
+			<Name>LatestListings</Name>
+			<Description>Latest Cryptocurrency Listings</Description>
+			<Information>
+				<Subtext>Latest cryptocurrency listings and their USD market data.</Subtext>
+			</Information>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<NamingFormat>,1002</NamingFormat>
+				<ColumnOption idx="0" pid="1001" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1002" type="retrieved" options=";save" />
+				<ColumnOption idx="2" pid="1003" type="retrieved" options=";save" />
+				<ColumnOption idx="3" pid="1004" type="retrieved" options=";save" />
+				<ColumnOption idx="4" pid="1005" type="retrieved" options=";save" />
+				<ColumnOption idx="5" pid="1006" type="retrieved" options=";save" />
+				<ColumnOption idx="6" pid="1007" type="retrieved" options=";save" />
+				<ColumnOption idx="7" pid="1008" type="retrieved" options=";save" />
+				<ColumnOption idx="8" pid="1009" type="retrieved" options=";save" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>General</Page>
+						<Column>0</Column>
+						<Row>2</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type options="tab=columns:1002|1-1003|2-1004|3-1005|4-1006|5-1007|6-1008|7-1009|8-1001|0,width:100-100-100-100-111-113-131-100-100,sort:STRING-STRING-INT-INT-INT-INT-INT-STRING-STRING,lines:25,filter:true">table</Type>
+				<!-- SuppressValidator 2.52.1 Table measurements have no discrete values; rows come from ArrayOptions. -->
+				<Discreets />
+				<!-- /SuppressValidator 2.52.1 -->
+			</Measurement>
+		</Param>
+		<Param id="1001" trending="false">
+			<Name>LatestListingsIndex</Name>
+			<Description>ID (Latest Listings)</Description>
+			<Information>
+				<Subtext>CoinMarketCap identifier for this cryptocurrency (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1002" trending="false">
+			<Name>LatestListingsName</Name>
+			<Description>Name (Latest Listings)</Description>
+			<Information>
+				<Subtext>Cryptocurrency name (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1003" trending="false">
+			<Name>LatestListingsSymbol</Name>
+			<Description>Symbol (Latest Listings)</Description>
+			<Information>
+				<Subtext>Cryptocurrency trading symbol (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1004" trending="false">
+			<Name>LatestListingsRank</Name>
+			<Description>CMC Rank (Latest Listings)</Description>
+			<Information>
+				<Subtext>CoinMarketCap ranking number (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Rank is a dimensionless ordinal. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Range>
+					<Low>0</Low>
+				</Range>
+			</Display>
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1005" trending="false">
+			<Name>LatestListingsPriceUsd</Name>
+			<Description>Price USD (Latest Listings)</Description>
+			<Information>
+				<Subtext>Latest quoted cryptocurrency price in USD (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 USD is not a registered DataMiner unit. -->
+			<!-- SuppressValidator 2.11.1 Cryptocurrency prices have no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>6</Decimals>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1006" trending="false">
+			<Name>LatestListingsMarketCapUsd</Name>
+			<Description>Market Cap USD (Latest Listings)</Description>
+			<Information>
+				<Subtext>Latest cryptocurrency market capitalization in USD (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 USD is not a registered DataMiner unit. -->
+			<!-- SuppressValidator 2.11.1 Market capitalization has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1007" trending="false">
+			<Name>LatestListingsVolume24hUsd</Name>
+			<Description>24h Volume USD (Latest Listings)</Description>
+			<Information>
+				<Subtext>Trading volume over the previous 24 hours in USD (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 USD is not a registered DataMiner unit. -->
+			<!-- SuppressValidator 2.11.1 Trading volume has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1008" trending="false">
+			<Name>LatestListingsChange24h</Name>
+			<Description>24h Change Percent (Latest Listings)</Description>
+			<Information>
+				<Subtext>Percentage price change over the previous 24 hours (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.11.1 Percentage change has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+				<Units>%</Units>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1009" trending="false">
+			<Name>LatestListingsLastUpdated</Name>
+			<Description>Last Updated (Latest Listings)</Description>
+			<Information>
+				<Subtext>Timestamp of the latest quote update (Latest Listings).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1100" trending="false">
+			<Name>Categories</Name>
+			<Description>Cryptocurrency Categories</Description>
+			<Information>
+				<Subtext>Categories available from CoinMarketCap; use the row context menu to refresh category.</Subtext>
+			</Information>
+			<Type>array</Type>
+			<ArrayOptions index="0">
+				<NamingFormat>,1102</NamingFormat>
+				<ColumnOption idx="0" pid="1101" type="retrieved" options="" />
+				<ColumnOption idx="1" pid="1102" type="retrieved" options=";save" />
+				<ColumnOption idx="2" pid="1103" type="retrieved" options=";save" />
+				<ColumnOption idx="3" pid="1104" type="retrieved" options=";save" />
+				<ColumnOption idx="4" pid="1105" type="retrieved" options=";save" />
+				<ColumnOption idx="5" pid="1106" type="retrieved" options=";save" />
+				<ColumnOption idx="6" pid="1107" type="retrieved" options=";save" />
+			</ArrayOptions>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Positions>
+					<Position>
+						<Page>Categories</Page>
+						<Column>0</Column>
+						<Row>1</Row>
+					</Position>
+				</Positions>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type options="tab=columns:1101|0-1102|1-1103|2-1104|3-1105|4-1106|5-1107|6,width:100-100-100-100-111-113-180,sort:STRING-STRING-STRING-INT-INT-INT-INT,lines:25,filter:true;ctxMenu=1199">table</Type>
+				<!-- SuppressValidator 2.52.1 Table measurements have no discrete values; rows come from ArrayOptions. -->
+				<Discreets />
+				<!-- /SuppressValidator 2.52.1 -->
+			</Measurement>
+		</Param>
+		<Param id="1101" trending="false">
+			<Name>CategoriesIndex</Name>
+			<Description>ID (Categories)</Description>
+			<Information>
+				<Subtext>CoinMarketCap identifier for this cryptocurrency category (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1102" trending="false">
+			<Name>CategoriesName</Name>
+			<Description>Name (Categories)</Description>
+			<Information>
+				<Subtext>Category name used by CoinMarketCap (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1103" trending="false">
+			<Name>CategoriesTitle</Name>
+			<Description>Title (Categories)</Description>
+			<Information>
+				<Subtext>Category title or description heading (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>string</Type>
+			</Measurement>
+		</Param>
+		<Param id="1104" trending="false">
+			<Name>CategoriesTokenCount</Name>
+			<Description>Token Count (Categories)</Description>
+			<Information>
+				<Subtext>Number of cryptocurrency assets in the category (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 Category token count is a dimensionless count. -->
+			<!-- SuppressValidator 2.11.1 Category membership has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1105" trending="false">
+			<Name>CategoriesMarketCapUsd</Name>
+			<Description>Market Cap USD (Categories)</Description>
+			<Information>
+				<Subtext>Combined cryptocurrency market capitalization in USD (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 USD is not a registered DataMiner unit. -->
+			<!-- SuppressValidator 2.11.1 Market capitalization has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1106" trending="false">
+			<Name>CategoriesVolume24hUsd</Name>
+			<Description>24h Volume USD (Categories)</Description>
+			<Information>
+				<Subtext>Combined trading volume over the previous 24 hours in USD (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.9.7 USD is not a registered DataMiner unit. -->
+			<!-- SuppressValidator 2.11.1 Trading volume has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<!-- /SuppressValidator 2.9.7 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1107" trending="false">
+			<Name>CategoriesChange24h</Name>
+			<Description>Average 24h Change Percent (Categories)</Description>
+			<Information>
+				<Subtext>Average percentage price change over the previous 24 hours (Categories).</Subtext>
+			</Information>
+			<Type>read</Type>
+			<Interprete>
+				<RawType>numeric text</RawType>
+				<Type>double</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<!-- SuppressValidator 2.11.1 Percentage change has no fixed upper bound. -->
+			<Display>
+				<RTDisplay>true</RTDisplay>
+				<Decimals>2</Decimals>
+				<Units>%</Units>
+			</Display>
+			<!-- /SuppressValidator 2.11.1 -->
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>number</Type>
+			</Measurement>
+		</Param>
+		<Param id="1199" trending="false" save="false">
+			<Name>Categories_ContextMenu</Name>
+			<Description>Categories Context Menu</Description>
+			<Type>write</Type>
+			<Interprete>
+				<RawType>other</RawType>
+				<Type>string</Type>
+				<LengthType>next param</LengthType>
+			</Interprete>
+			<Display>
+				<RTDisplay>true</RTDisplay>
+			</Display>
+			<Alarm>
+				<Monitored>false</Monitored>
+			</Alarm>
+			<Measurement>
+				<Type>discreet</Type>
+				<Discreets>
+					<Discreet options="table:singleSelection">
+						<Display>Refresh Category</Display>
+						<Value>Refresh</Value>
+					</Discreet>
+				</Discreets>
+			</Measurement>
+		</Param>
+	</Params>
+
+	<QActions>
+		<QAction id="1" name="Precompiled Code" encoding="csharp" options="precompile" />
+		<QAction id="2" name="Process API Responses" encoding="csharp" triggers="2;3;101;111;121" />
+		<QAction id="3" name="Refresh Category" encoding="csharp" triggers="1199" />
+	</QActions>
+
+	<HTTP>
+		<Session id="1" name="Latest Listings">
+			<Connection id="1" name="Latest Listings">
+				<Request verb="GET" url="/v3/cryptocurrency/listings/latest">
+					<Headers>
+						<Header key="Accept">application/json</Header>
+						<!-- SuppressValidator 8.3.1 Required CoinMarketCap API authentication header. -->
+						<Header key="X-CMC_PRO_API_KEY" pid="20" />
+						<!-- /SuppressValidator 8.3.1 -->
+					</Headers>
+				</Request>
+				<Response statusCode="100">
+					<Content pid="101" />
+				</Response>
+			</Connection>
+		</Session>
+		<Session id="2" name="Categories">
+			<Connection id="1" name="Categories">
+				<Request verb="GET" url="/v1/cryptocurrency/categories">
+					<Headers>
+						<Header key="Accept">application/json</Header>
+						<!-- SuppressValidator 8.3.1 Required CoinMarketCap API authentication header. -->
+						<Header key="X-CMC_PRO_API_KEY" pid="20" />
+						<!-- /SuppressValidator 8.3.1 -->
+					</Headers>
+				</Request>
+				<Response statusCode="110">
+					<Content pid="111" />
+				</Response>
+			</Connection>
+		</Session>
+		<Session id="3" name="Category Details">
+			<Connection id="1" name="Category Details">
+				<Request verb="GET" pid="130">
+					<Headers>
+						<Header key="Accept">application/json</Header>
+						<!-- SuppressValidator 8.3.1 Required CoinMarketCap API authentication header. -->
+						<Header key="X-CMC_PRO_API_KEY" pid="20" />
+						<!-- /SuppressValidator 8.3.1 -->
+					</Headers>
+				</Request>
+				<Response statusCode="120">
+					<Content pid="121" />
+				</Response>
+			</Connection>
+		</Session>
+	</HTTP>
+
+	<Groups>
+		<Group id="2">
+			<Name>Poll Latest Listings</Name>
+			<Description>Poll Latest Listings</Description>
+			<Type>poll</Type>
+			<Content>
+				<Session>1</Session>
+			</Content>
+		</Group>
+		<Group id="3">
+			<Name>Poll Categories</Name>
+			<Description>Poll Categories</Description>
+			<Type>poll</Type>
+			<Content>
+				<Session>2</Session>
+			</Content>
+		</Group>
+		<Group id="4">
+			<Name>Poll Selected Category</Name>
+			<Description>Poll Selected Category</Description>
+			<Type>poll</Type>
+			<Content>
+				<Session>3</Session>
+			</Content>
+		</Group>
+	</Groups>
+
+	<Triggers>
+		<Trigger id="1">
+			<Name>Refresh Selected Category</Name>
+			<On id="130">parameter</On>
+			<Time>change</Time>
+			<Type>action</Type>
+			<Content>
+				<Id>1</Id>
+			</Content>
+		</Trigger>
+	</Triggers>
+
+	<Actions>
+		<Action id="1">
+			<Name>Queue Selected Category Poll</Name>
+			<On id="4">group</On>
+			<Type>execute one</Type>
+		</Action>
+	</Actions>
+
+	<Timers>
+		<Timer id="1">
+			<Name>Refresh Listings and Categories (5m)</Name>
+			<Time initial="true">300000</Time>
+			<Interval>75</Interval>
+			<Content>
+				<Group>2</Group>
+				<Group>3</Group>
+			</Content>
+		</Timer>
+	</Timers>
+
+	<PortSettings name="HTTP Connection">
+		<BusAddress><Disabled>true</Disabled></BusAddress>
+		<IPport><DefaultValue>443</DefaultValue></IPport>
+		<Type><DefaultValue>ip</DefaultValue></Type>
+		<PortTypeUDP><Disabled>true</Disabled></PortTypeUDP>
+		<PortTypeSerial><Disabled>true</Disabled></PortTypeSerial>
+	</PortSettings>
+
+	<VersionHistory>
+		<Branches>
+			<Branch id="1">
+				<Comment>Main Branch</Comment>
+				<SystemVersions>
+					<SystemVersion id="0">
+						<MajorVersions>
+							<MajorVersion id="0">
+								<MinorVersions>
+									<MinorVersion id="1">
+										<Date>2024-01-11</Date>
+										<Provider>
+											<Author>XXX</Author>
+											<Company>Skyline Communications</Company>
+										</Provider>
+										<Changes>
+											<NewFeature>Initial version</NewFeature>
+										</Changes>
+									</MinorVersion>
+								</MinorVersions>
+							</MajorVersion>
+						</MajorVersions>
+					</SystemVersion>
+				</SystemVersions>
+			</Branch>
+		</Branches>
+	</VersionHistory>
+
+</Protocol>

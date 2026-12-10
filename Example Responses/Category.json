@@ -1,0 +1,68 @@
+{
+  "data": {
+    "id": "169267882822616",
+    "name": "A16Z Portfolio",
+    "title": "A16Z Portfolio",
+    "description": "A16Z Portfolio",
+    "num_tokens": 12,
+    "avg_price_change": 0.03,
+    "market_cap": 121020662982,
+    "market_cap_change": 0.03,
+    "volume": 121020662982,
+    "volume_change": 0.03,
+    "coins": [
+      {
+        "id": 1,
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "slug": "bitcoin",
+        "cmc_rank": 5,
+        "num_market_pairs": 500,
+        "circulating_supply": 16950100,
+        "total_supply": 16950100,
+        "market_cap_by_total_supply": 158055024432,
+        "max_supply": 21000000,
+        "last_updated": "2018-06-02T22:51:28.209Z",
+        "date_added": "2013-04-28T00:00:00.000Z",
+        "tags": [
+          "mineable"
+        ],
+        "platform": {
+          "id": 1,
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "slug": "ethereum",
+          "token_address": "0xe41d2489571d322189246dafa5ebde1f4699f498"
+        },
+        "quote": {
+          "USD": {
+            "price": 9283.92,
+            "volume_24h": 7155680000,
+            "percent_change_1h": -0.152774,
+            "percent_change_24h": 0.518894,
+            "percent_change_7d": 0.986573,
+            "market_cap": 158055024432,
+            "last_updated": "2018-08-09T22:53:32.000Z"
+          }
+        },
+        "is_active": 0,
+        "infinite_supply": true,
+        "is_fiat": 0,
+        "tvl_ratio": 0,
+        "self_reported_circulating_supply": 0,
+        "self_reported_market_cap": 0,
+        "minted_market_cap": 0
+      }
+    ],
+    "last_updated": "2013-04-28T00:00:00.000Z"
+  },
+  "status": {
+    "timestamp": "2026-03-05T22:43:48.471Z",
+    "error_code": 0,
+    "error_message": "",
+    "elapsed": 10,
+    "credit_count": 1,
+    "notice": "",
+    "total_count": 8128
+  }
+}

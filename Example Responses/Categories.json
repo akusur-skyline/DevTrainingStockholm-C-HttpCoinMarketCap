@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": "605e2ce9d41eae1066535f7c",
+      "name": "A16Z Portfolio",
+      "title": "A16Z Portfolio",
+      "description": "A16Z Portfolio",
+      "num_tokens": 12,
+      "avg_price_change": 0.61305157,
+      "market_cap": 29429241867.031097,
+      "market_cap_change": 3.049044106496,
+      "volume": 4103706600.0391645,
+      "volume_change": -10.538325849854,
+      "last_updated": "2021-11-10T10:35:12.354Z"
+    }
+  ],
+  "status": {
+    "timestamp": "2021-08-01T22:51:28.209Z",
+    "error_code": 0,
+    "error_message": "",
+    "elapsed": 3,
+    "credit_count": 1
+  }
+}
