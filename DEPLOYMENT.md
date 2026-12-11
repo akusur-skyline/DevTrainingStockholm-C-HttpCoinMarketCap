@@ -2,6 +2,8 @@
 
 `.github/workflows/deploy-to-dataminer.yml` builds the connector with the official Skyline CI/CD tools, uploads the `.dmprotocol` package to dataminer.services as a **volatile** artifact (it is not published to the Catalog) and deploys it to your DataMiner System.
 
+The workflow uses the repository name for the package file and reads the connector name and version from `protocol.xml` at the repository root, so no connector-specific name needs to be configured in the workflow.
+
 ## When it runs
 
 | Trigger | Version that is deployed |

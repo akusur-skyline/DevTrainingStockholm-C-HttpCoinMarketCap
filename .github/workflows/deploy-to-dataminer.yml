@@ -93,9 +93,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
           PACKAGES_DIR: ${{ runner.temp }}\packages
+          PACKAGE_NAME: ${{ github.event.repository.name }}
         run: |
           New-Item -ItemType Directory -Force -Path $env:PACKAGES_DIR | Out-Null
-          dataminer-package-create dmprotocol $env:GITHUB_WORKSPACE --output $env:PACKAGES_DIR --name 'DevTrainingStockholm-C-HttpCoinMarketCap' --version-override $env:VERSION
+          dataminer-package-create dmprotocol $env:GITHUB_WORKSPACE --output $env:PACKAGES_DIR --name $env:PACKAGE_NAME --version-override $env:VERSION
           if ($LASTEXITCODE -ne 0) { throw "dataminer-package-create failed with exit code $LASTEXITCODE." }
 
       - name: Upload to dataminer.services and deploy
